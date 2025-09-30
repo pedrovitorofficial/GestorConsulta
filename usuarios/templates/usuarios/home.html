@@ -1,0 +1,10 @@
+{% extends 'usuarios/base.html' %}
+
+{% block content %}
+<h2>Bem-vindo, {{ user.username }}!</h2>
+<p>Você está logado no sistema de gestão de consultas.</p>
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sair (Logout)</button>
+</form>
+{% endblock %}
